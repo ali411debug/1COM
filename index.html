@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Website</title>
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --accent:#2563eb;
+      --muted:#6b7280;
+      --radius:12px;
+      --max-width:900px;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#eef2ff);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:0 8px 30px rgba(16,24,40,0.08);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns:1fr;
+    }
+    header{
+      padding:28px 32px;
+      display:flex;
+      align-items:center;
+      gap:16px;
+      border-bottom:1px solid #eef2ff;
+    }
+    .logo{
+      width:48px;
+      height:48px;
+      background:linear-gradient(135deg,var(--accent),#7c3aed);
+      border-radius:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      font-size:18px;
+      flex:0 0 48px;
+    }
+    header h1{
+      margin:0;
+      font-size:18px;
+      letter-spacing:-0.2px;
+    }
+    header p{margin:0;color:var(--muted);font-size:13px}
+    main{
+      padding:28px 32px;
+      display:grid;
+      gap:20px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 320px;
+      gap:24px;
+    }
+    .card{
+      background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(250,250,255,0.9));
+      border-radius:10px;
+      padding:20px;
+      box-shadow:0 4px 18px rgba(16,24,40,0.04);
+    }
+    h2{margin:0 0 8px 0;font-size:16px}
+    p.lead{margin:0;color:var(--muted);font-size:14px}
+    ul.features{padding-left:18px;margin:12px 0 0 0;color:var(--muted)}
+    ul.features li{margin:8px 0}
+    form{display:flex;flex-direction:column;gap:12px}
+    label{font-size:13px;color:#111827}
+    input[type="text"], input[type="email"], textarea{
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid #e6eef8;
+      background:#fff;
+      font-size:14px;
+      outline:none;
+    }
+    textarea{min-height:100px;resize:vertical}
+    .row{display:flex;gap:12px}
+    .row .col{flex:1}
+    button{
+      background:var(--accent);
+      color:white;
+      border:0;
+      padding:10px 14px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:14px;
+    }
+    button:disabled{opacity:0.6;cursor:not-allowed}
+    .note{font-size:13px;color:var(--muted)}
+    .success{
+      padding:10px 12px;
+      background:#ecfdf5;
+      color:#065f46;
+      border-radius:8px;
+      font-size:14px;
+    }
+    footer{
+      padding:16px 32px;
+      border-top:1px solid #eef2ff;
+      text-align:center;
+      font-size:13px;
+      color:var(--muted);
+    }
+    @media (max-width:880px){
+      .grid{grid-template-columns:1fr}
+      header{padding:20px}
+      main{padding:20px}
+      footer{padding:12px 20px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <div class="logo" aria-hidden="true">SW</div>
+      <div>
+        <h1>Simple Website</h1>
+        <p>Minimal responsive template with client-side form validation</p>
+      </div>
+    </header>
+
+    <main>
+      <div class="grid">
+        <section class="card" aria-labelledby="about-title">
+          <h2 id="about-title">About this site</h2>
+          <p class="lead">A compact, accessible single-file example you can edit and reuse. No build tools required.</p>
+
+          <ul class="features" aria-label="features list">
+            <li>Responsive layout</li>
+            <li>Accessible form with validation</li>
+            <li>No external libraries</li>
+          </ul>
+
+          <hr style="margin:18px 0;border:none;border-top:1px solid #f1f5f9" />
+
+          <h2>How to use</h2>
+          <p class="note">Edit the text directly in this file, save, and refresh your browser to see changes.</p>
+        </section>
+
+        <aside class="card" aria-labelledby="contact-title">
+          <h2 id="contact-title">Contact form</h2>
+
+          <form id="contactForm" novalidate>
+            <div class="row">
+              <div class="col">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" required autocomplete="name" />
+              </div>
+              <div class="col">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" required autocomplete="email" />
+              </div>
+            </div>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+
+            <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
+              <div class="note">All fields are required</div>
+              <div style="display:flex;gap:8px">
+                <button type="submit" id="submitBtn">Send</button>
+                <button type="button" id="clearBtn" style="background:#e6eef8;color:var(--accent);font-weight:600">Clear</button>
+              </div>
+            </div>
+
+            <div id="feedback" aria-live="polite" style="margin-top:12px"></div>
+          </form>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Simple Website. Built for testing and learning.
+    </footer>
+  </div>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple client-side validation and feedback
+    (function(){
+      const form = document.getElementById('contactForm');
+      const feedback = document.getElementById('feedback');
+      const submitBtn = document.getElementById('submitBtn');
+      const clearBtn = document.getElementById('clearBtn');
+
+      function showMessage(text, type){
+        feedback.innerHTML = '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        if(type === 'success'){
+          div.className = 'success';
+        } else {
+          div.style.color = '#b91c1c';
+          div.style.fontSize = '14px';
+        }
+        feedback.appendChild(div);
+      }
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        feedback.innerHTML = '';
+
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const message = form.message.value.trim();
+
+        // Basic validation
+        if(!name){
+          showMessage('Please enter your name', 'error');
+          form.name.focus();
+          return;
+        }
+        if(!email){
+          showMessage('Please enter your email', 'error');
+          form.email.focus();
+          return;
+        }
+        // simple email pattern
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if(!emailPattern.test(email)){
+          showMessage('Please enter a valid email address', 'error');
+          form.email.focus();
+          return;
+        }
+        if(!message){
+          showMessage('Please enter a message', 'error');
+          form.message.focus();
+          return;
+        }
+
+        // Simulate sending
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        // Simulated async action
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send';
+          form.reset();
+          showMessage('Thanks! Your message was sent successfully.', 'success');
+        }, 700);
+      });
+
+      clearBtn.addEventListener('click', function(){
+        form.reset();
+        feedback.innerHTML = '';
+      });
+    })();
+  </script>
+</body>
+</html>
